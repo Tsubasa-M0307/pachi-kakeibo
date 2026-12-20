@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "pachi-kakeibo-web",
+      "runtimeExecutable": "flutter",
+      "runtimeArgs": ["run", "--release", "-d", "web-server", "--web-port", "8787", "--web-hostname", "localhost"],
+      "cwd": "pachi_kakeibo",
+      "port": 8787
+    }
+  ]
+}
