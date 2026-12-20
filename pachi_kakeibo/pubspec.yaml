@@ -1,0 +1,43 @@
+name: pachi_kakeibo
+description: "パチンコ・スロット収支管理アプリ"
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+
+  # 状態管理
+  flutter_riverpod: ^2.6.1
+
+  # 端末内保存(Windows / Android / Web 共通)
+  # Firebase 版の実装は backend_firebase/ に退避(README参照)
+  shared_preferences: ^2.3.3
+
+  # P-WORLD をブラウザで開く
+  url_launcher: ^6.3.1
+
+  # グラフ描画
+  fl_chart: ^0.69.2
+
+  # 日付・金額フォーマット(flutter_localizations が版を固定するため any)
+  intl: any
+
+  # 一意ID生成
+  uuid: ^4.5.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

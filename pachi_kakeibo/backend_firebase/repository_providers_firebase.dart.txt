@@ -1,0 +1,54 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../data/firebase/firebase_auth_repository.dart';
+import '../data/firebase/firestore_machine_repository.dart';
+import '../data/firebase/firestore_record_repository.dart';
+import '../data/firebase/firestore_store_repository.dart';
+import '../data/repositories/auth_repository.dart';
+import '../data/repositories/machine_repository.dart';
+import '../data/repositories/record_repository.dart';
+import '../data/repositories/store_repository.dart';
+
+/// 認証リポジトリ(アプリ全体でシングルトン)
+final authRepositoryProvider = Provider<AuthRepository>((ref) {
+  return FirebaseAuthRepository(
+    // Windows版でGoogleサインインを有効化する場合は
+    // Google Cloud ConsoleでデスクトップアプリのOAuthクライアントを発行し、
+    // 以下に設定する。
+    desktopGoogleClientId: null,
+    desktopGoogleClientSecret: null,
+  );
+});
+
+/// ログイン状態(AppUser?)を監視するStreamProvider
+final authStateProvider = StreamProvider((ref) {
+  final repo = ref.watch(authRepositoryProvider);
+  return repo.watchAuthState();
+});
+
+/// 現在ログイン中のユーザーID。未ログインならnull。
+final currentUidProvider = Provider<String?>((ref) {
+  final authState = ref.watch(authStateProvider);
+  return authState.valueOrNull?.uid;
+});
+
+/// 店舗リポジトリ(ログイン中のuidに依存)
+final storeRepositoryProvider = Provider<StoreRepository?>((ref) {
+  final uid = ref.watch(currentUidProvider);
+  if (uid == null) return null;
+  return FirestoreStoreRepository(uid);
+});
+
+/// 機種リポジトリ(ログイン中のuidに依存)
+final machineRepositoryProvider = Provider<MachineRepository?>((ref) {
+  final uid = ref.watch(currentUidProvider);
+  if (uid == null) return null;
+  return FirestoreMachineRepository(uid);
+});
+
+/// 収支記録リポジトリ(ログイン中のuidに依存)
+final recordRepositoryProvider = Provider<RecordRepository?>((ref) {
+  final uid = ref.watch(currentUidProvider);
+  if (uid == null) return null;
+  return FirestoreRecordRepository(uid);
+});
