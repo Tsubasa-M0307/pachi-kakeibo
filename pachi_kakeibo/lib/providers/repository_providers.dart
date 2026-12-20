@@ -2,7 +2,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/local/local_database.dart';
+import '../data/local/local_backup_repository.dart';
 import '../data/local/local_repositories.dart';
+import '../data/repositories/backup_repository.dart';
 import '../data/repositories/machine_repository.dart';
 import '../data/repositories/record_repository.dart';
 import '../data/repositories/store_repository.dart';
@@ -29,4 +31,8 @@ final machineRepositoryProvider = Provider<MachineRepository>(
 
 final recordRepositoryProvider = Provider<RecordRepository>(
   (ref) => LocalRecordRepository(ref.watch(localDatabaseProvider)),
+);
+
+final backupRepositoryProvider = Provider<BackupRepository>(
+  (ref) => LocalBackupRepository(ref.watch(localDatabaseProvider)),
 );

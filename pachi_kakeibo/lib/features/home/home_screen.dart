@@ -6,6 +6,7 @@ import '../../core/theme/amount_colors.dart';
 import '../../core/utils/format.dart';
 import '../../models/game_record.dart';
 import '../../providers/record_providers.dart';
+import '../backup/backup_screen.dart';
 import '../machine_management/machine_management_screen.dart';
 import '../record_input/record_input_screen.dart';
 import '../records_table/records_table_screen.dart';
@@ -50,7 +51,19 @@ class HomeScreen extends ConsumerWidget {
     );
 
     return Scaffold(
-      appBar: AppBar(title: const Text('パチ・スロ収支表')),
+      appBar: AppBar(
+        title: const Text('パチ・スロ収支表'),
+        actions: [
+          TextButton.icon(
+            icon: const Icon(Icons.save_alt),
+            label: const Text('バックアップ'),
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const BackupScreen()),
+            ),
+          ),
+        ],
+      ),
       body: isWide
           ? Row(
               children: [
